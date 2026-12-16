@@ -3,6 +3,16 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  workflow_dispatch:
+
+# Nodig zodat de action naar de gh-pages branch mag schrijven
+permissions:
+  contents: write
+
+# Als je snel twee keer pusht, wordt de oudere build geannuleerd
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -10,11 +20,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - run: npm install
+      - run: npm ci
       - run: npm run build
 
       - name: Deploy

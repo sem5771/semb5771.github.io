@@ -1,5 +1,6 @@
 import { profile, projects, skillLayers, experience } from './data'
 import heroImg from './assets/hero.png'
+import Footer from './components/Footer.jsx'
 
 const nav = [
   { href: '#werk', label: 'Werk' },
@@ -97,8 +98,6 @@ export default function App() {
 <span className="c-k">const</span> developer = {'{'}
 {'  '}naam: <span className="c-s">'{profile.name}'</span>,
 {'  '}rol: <span className="c-s">'{profile.role}'</span>,
-'  
-
 {'  '}beschikbaar: <span className="c-k">False</span>,
 {'}'}
 </code></pre>
@@ -161,9 +160,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="container px-6 py-10 text-sm" style={{ color: 'var(--muted)' }}>
-        © {new Date().getFullYear()} {profile.name}. Gebouwd met React, Vite en Tailwind.
-      </footer>
+      <Footer />
     </>
   )
 }

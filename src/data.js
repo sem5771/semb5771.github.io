@@ -1,5 +1,8 @@
 import glLogo from './assets/gl-utrecht.png'
 
+// Werkt lokaal ('/') en op GitHub Pages ('/semb5771.github.io/')
+const base = import.meta.env.BASE_URL
+
 // ✏️  PAS ALLEEN DIT BESTAND AAN: alle teksten van je portfolio staan hier.
 
 export const profile = {
@@ -15,11 +18,11 @@ export const profile = {
   socials: [
     { label: 'GitHub', href: 'https://github.com/semb5771' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/semb5771' },
-    { label: 'CV downloaden', href: '/cv.pdf' },
+    { label: 'CV downloaden', href: `${base}cv.pdf` },
   ],
 }
 
-// Zet een screenshot in /public/projects/ en vul `image` in, bijvoorbeeld '/projects/mijn-app.png'.
+// Zet een screenshot in /public/projects/ en vul `image` in, bijvoorbeeld `${base}projects/mijn-app.png`.
 // Laat `image` leeg voor een kleurvlak als placeholder. `hue` (0-360) bepaalt de kleur daarvan.
 export const projects = [
   {
@@ -62,9 +65,9 @@ export const projects = [
 
 // Elke laag is een rij in het stack-overzicht.
 export const skillLayers = [
-  { name: 'Interface', items: [ 'Tailwind CSS', 'Vite'] },
+  { name: 'Interface', items: ['Tailwind CSS', 'Vite'] },
   { name: 'Logica', items: ['Node.js', 'C#', 'JavaScript', 'Testing'] },
- 
+  { name: 'Specialisatie', items: ['Unity', 'Unreal Engine'] },
 ]
 
 export const experience = [
