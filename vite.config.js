@@ -5,6 +5,6 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   // Naam van de GitHub-repo, met een / ervoor en erachter
-  base: '/semb5771.github.io/',
+  base: '/',
   plugins: [react(), tailwindcss()],
 })
